@@ -5,7 +5,6 @@
 This repository contains the benchmark suite described in:
 
 > **Bridging the Evaluation Gap: Standardized Benchmarks for Multi-Objective Search**
-> Submitted to SoCS 2026
 
 The suite provides a unified framework for evaluating multi-objective search algorithms across diverse problem domains. All benchmarks include fixed graph instances, standardized query sets, and reference Pareto-optimal solutions for exact and ε-approximate evaluation.
 
@@ -104,7 +103,6 @@ See each benchmark's `generator/README.md` for detailed instructions, dependenci
 ```bibtex
 @inproceedings{mos-benchmarks-2026,
   title={Bridging the Evaluation Gap: Standardized Benchmarks for Multi-Objective Search},
-  booktitle={Symposium on Combinatorial Search (SoCS)},
   year={2026},
   note={Under review}
 }
