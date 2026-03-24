@@ -1,0 +1,11 @@
+# Map files not included
+
+The GER10 graph files are not included in this repository.
+
+To generate them:
+1. Download ger10 source files (ger.txt, ger_metric10.txt) from https://www.dropbox.com/s/tclrjdkfhabu27h/ger10.zip
+2. Run conversion script to create DIMACS .gr files for all 10 objectives
+3. Run extraction script to create connected subgraph (10,000 nodes)
+4. Move generated files to maps/ger10_10000/
+
+See generator/README.md for complete instructions.

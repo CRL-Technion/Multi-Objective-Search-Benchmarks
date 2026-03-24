@@ -1,0 +1,9 @@
+# Map files not included
+
+The random-cost grid graph files are not included in this repository.
+
+To generate them:
+1. Run the generator script: `python generate_grids.py` (in generator/ directory)
+2. Move generated files from `generator/graphs/` to this maps directory
+
+See generator/README.md for complete instructions.

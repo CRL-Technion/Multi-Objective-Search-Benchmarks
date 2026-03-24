@@ -1,0 +1,10 @@
+# Map files not included
+
+The DIMACS-extended graph files are not included in this repository.
+
+To generate them:
+1. Download DIMACS source files (distance, travel time, coordinates) - see generator/README.md
+2. Run the generator script to compute additional objectives (elevation, avg_degree, hop_count)
+3. Move generated files to the appropriate maps subdirectories (NY_3obj, NY_4obj, NY_5obj, etc.)
+
+See generator/README.md for complete instructions.

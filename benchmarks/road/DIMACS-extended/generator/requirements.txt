@@ -1,0 +1,2 @@
+# Python dependencies for DIMACS-extended generator
+srtm.py

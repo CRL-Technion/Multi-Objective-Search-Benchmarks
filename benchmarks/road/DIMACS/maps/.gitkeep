@@ -1,0 +1,8 @@
+# Map files not included
+
+The DIMACS graph files are not included in this repository due to licensing.
+
+Please download them from the official source:
+http://www.dis.uniroma1.it/challenge9/
+
+See generator/README.md for download instructions.

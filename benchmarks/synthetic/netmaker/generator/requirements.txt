@@ -1,0 +1,2 @@
+# Python dependencies for NetMaker generator
+# No external packages required - uses only Python standard library

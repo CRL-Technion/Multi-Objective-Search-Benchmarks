@@ -1,0 +1,20 @@
+# Panda Benchmark Generator Dependencies
+#
+# Installation:
+#   conda create -n panda_bench python=3.10
+#   conda activate panda_bench
+#   conda install -c conda-forge pinocchio example-robot-data
+#   pip install -r requirements.txt
+
+# Core dependencies (install via conda)
+# pinocchio>=3.0.0
+# example-robot-data>=4.0.0
+# hppfcl (installed with pinocchio)
+
+# Python packages (install via pip)
+numpy>=1.20.0
+scipy>=1.7.0
+networkx>=2.6.0
+tqdm>=4.62.0
+joblib>=1.1.0
+matplotlib>=3.4.0
