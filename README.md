@@ -101,10 +101,11 @@ See each benchmark's `generator/README.md` for detailed instructions, dependenci
 ## Citation
 
 ```bibtex
-@inproceedings{mos-benchmarks-2026,
+@article{peer2026benchmark,
   title={Bridging the Evaluation Gap: Standardized Benchmarks for Multi-Objective Search},
-  year={2026},
-  note={Under review}
+  author={Peer, Hadar and Hernandez, Carlos and Koenig, Sven and Felner, Ariel and Salzman, Oren},
+  journal={arXiv preprint arXiv:2603.24084},
+  year={2026}
 }
 ```
 
