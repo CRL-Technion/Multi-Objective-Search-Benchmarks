@@ -9,9 +9,9 @@ DIMACS/
 ├── maps/
 │   ├── NY/          # New York road network
 │   └── FLA/         # Florida road network
-├── queries/
-│   ├── NY/          # Query pairs for New York
-│   └── FLA/         # Query pairs for Florida
+├── query_data/
+│   ├── NY/          # Query pairs + solver stats for New York
+│   └── FLA/         # Query pairs + solver stats for Florida
 └── pareto_fronts/
     ├── NY/          # Optimal solutions for NY queries
     └── FLA/         # Optimal solutions for FLA queries

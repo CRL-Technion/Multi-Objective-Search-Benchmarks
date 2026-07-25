@@ -12,10 +12,10 @@ DIMACS-extended/
 │   ├── NY_3obj/     # New York road network (3 objectives)
 │   ├── NY_4obj/     # New York road network (4 objectives)
 │   └── NY_5obj/     # New York road network (5 objectives)
-├── queries/
-│   ├── NY_3obj/     # Query pairs (3-objective variant)
-│   ├── NY_4obj/     # Query pairs (4-objective variant)
-│   └── NY_5obj/     # Query pairs (5-objective variant)
+├── query_data/
+│   ├── NY_3obj/     # Query pairs + solver stats (3-objective variant)
+│   ├── NY_4obj/     # Query pairs + solver stats (4-objective variant)
+│   └── NY_5obj/     # Query pairs + solver stats (5-objective variant)
 └── pareto_fronts/
     ├── NY_3obj/     # Reference solutions (3-objective variant)
     ├── NY_4obj/     # Reference solutions (4-objective variant)

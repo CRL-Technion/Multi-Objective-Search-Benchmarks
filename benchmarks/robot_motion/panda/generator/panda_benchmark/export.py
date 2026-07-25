@@ -7,7 +7,7 @@ Outputs
     nodes.txt          — one config per line, space-separated floats
     edges.txt          — tab-separated: i  j  c1  c2
     meta.json          — benchmark metadata
-    queries/
+    query_data/
         queries.txt    — tab-separated: source_id  target_id
     pareto_fronts/
         README.txt     — placeholder explaining how to generate Pareto fronts
@@ -101,7 +101,7 @@ def export_graph(
         readme.write_text(
             "Pareto fronts are not included in the benchmark artifact.\n"
             "Run a MOS solver (e.g. BOA*, NAMOA*) on the queries in\n"
-            "../queries/queries.txt using the graph in ../edges.txt\n"
+            "../query_data/queries.txt using the graph in ../edges.txt\n"
             "to generate them.\n"
         )
 
@@ -230,7 +230,7 @@ def generate_queries(
     """
     Sample n_queries random (source, target) pairs from the largest
     connected component of G and write them to
-    <output_dir>/queries/queries.txt.
+    <output_dir>/query_data/queries.txt.
 
     Parameters
     ----------
@@ -276,11 +276,11 @@ def generate_queries(
             f"{max_attempts} attempts (requested {n_queries})."
         )
 
-    # Write queries/queries.csv
+    # Write query_data/queries.csv
     EPS_VALUES = [0.00, 0.01, 0.05, 0.10]
 
     out_path = Path(output_dir)
-    queries_dir = out_path / "queries"
+    queries_dir = out_path / "query_data"
     queries_dir.mkdir(exist_ok=True)
     queries_file = queries_dir / "queries.csv"
     with open(queries_file, "w") as f:

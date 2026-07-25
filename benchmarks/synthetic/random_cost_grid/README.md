@@ -9,9 +9,9 @@ random_cost_grid/
 ├── maps/
 │   ├── 2obj/        # 2-objective grids
 │   └── 3obj/        # 3-objective grids
-├── queries/
-│   ├── 2obj/        # Query pairs for 2-objective grids
-│   └── 3obj/        # Query pairs for 3-objective grids
+├── query_data/
+│   ├── 2obj/        # Query pairs + solver stats for 2-objective grids
+│   └── 3obj/        # Query pairs + solver stats for 3-objective grids
 └── pareto_fronts/
     ├── 2obj/        # Optimal solutions for 2-objective queries
     └── 3obj/        # Optimal solutions for 3-objective queries

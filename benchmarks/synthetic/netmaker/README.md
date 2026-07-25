@@ -10,10 +10,10 @@ netmaker/
 │   ├── netmaker_10k/                   # 10,000-node graphs
 │   ├── netmaker_20k/                   # 20,000-node graphs
 │   └── netmaker_30k/                   # 30,000-node graphs
-├── queries/
-│   ├── netmaker_10k/                   # Query pairs for 10k graphs
-│   ├── netmaker_20k/                   # Query pairs for 20k graphs
-│   └── netmaker_30k/                   # Query pairs for 30k graphs
+├── query_data/
+│   ├── netmaker_10k/                   # Query pairs + solver stats for 10k graphs
+│   ├── netmaker_20k/                   # Query pairs + solver stats for 20k graphs
+│   └── netmaker_30k/                   # Query pairs + solver stats for 30k graphs
 └── pareto_fronts/
     ├── netmaker_10k/                   # Optimal solutions for 10k queries
     ├── netmaker_20k/                   # Optimal solutions for 20k queries

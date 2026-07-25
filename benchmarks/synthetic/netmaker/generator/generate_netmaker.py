@@ -46,7 +46,7 @@ COST_HIGH = (667, 1000)
 
 SCRIPT_DIR = Path(__file__).parent.absolute()
 GRAPHS_DIR = SCRIPT_DIR / "graphs"
-QUERIES_DIR = SCRIPT_DIR / "queries"
+QUERIES_DIR = SCRIPT_DIR / "query_data"
 
 
 def generate_hamiltonian_cycle(N, rng):

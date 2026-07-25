@@ -53,7 +53,7 @@ benchmarks/
 Each benchmark directory contains:
 - `README.md` — Complete documentation (objectives, formats, statistics, sources)
 - `maps/` — Graph files
-- `queries/` — Query sets (CSV format)
+- `query_data/` — Query sets and solver statistics (CSV format)
 - `pareto_fronts/` — Reference Pareto-optimal solutions
 - `generator/` — Scripts and instructions to regenerate graph files
 

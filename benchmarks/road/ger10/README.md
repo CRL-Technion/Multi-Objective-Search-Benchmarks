@@ -8,8 +8,8 @@ Multi-objective shortest path benchmark based on German road network with 10 obj
 ger10/
 ├── maps/
 │   └── ger10_10000/     # German road network (10,000 nodes)
-├── queries/
-│   └── ger10_10000/     # Query pairs
+├── query_data/
+│   └── ger10_10000/     # Query pairs + solver stats
 └── pareto_fronts/
     └── ger10_10000/     # Optimal solutions
 ```

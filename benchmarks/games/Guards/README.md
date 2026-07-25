@@ -7,7 +7,7 @@
 ```
 Guards/
 ├── maps/       # 12 maps, each with 2 objective files (_c1.gr, _c2.gr)
-├── queries/    # one subdirectory per map
+├── query_data/ # one subdirectory per map (queries + solver stats)
 └── pareto_fronts/  # one subdirectory per map
 ```
 

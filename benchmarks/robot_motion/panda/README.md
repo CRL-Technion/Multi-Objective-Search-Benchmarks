@@ -14,9 +14,9 @@ panda/
 │   └── panda-RRG_8/       # 8-objective roadmap (1,000 nodes)
 │       ├── graph_c1.gr ... graph_c8.gr
 │       └── nodes.txt      # Node configurations (joint angles)
-├── queries/
-│   ├── panda-RRG_2/       # Query pairs for 2-objective instance
-│   └── panda-RRG_8/       # Query pairs for 8-objective instance
+├── query_data/
+│   ├── panda-RRG_2/       # Query pairs + solver stats for 2-objective instance
+│   └── panda-RRG_8/       # Query pairs + solver stats for 8-objective instance
 ├── pareto_fronts/
 │   ├── panda-RRG_2/       # Optimal solutions for 2-objective queries
 │   └── panda-RRG_8/       # Optimal solutions for 8-objective queries
