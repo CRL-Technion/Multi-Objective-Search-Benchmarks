@@ -140,7 +140,7 @@ This puts all objective files together in the maps directories where they belong
 1. **Distance** — From DIMACS USA-road-d graphs (meters)
 2. **Travel time** — From DIMACS USA-road-t graphs (seconds)
 3. **Elevation difference** — `|elevation(dst) - elevation(src)|` computed from SRTM data (~90m resolution)
-4. **Average node degree** — `floor((degree(src) + degree(dst)) / 2)` — proxy for traffic density
+4. **Average endpoint outdegree** — `floor((outdegree(src) + outdegree(dst)) / 2)` — proxy for traffic density
 5. **Hop count** — Constant 1 per edge (distinguishes curvy vs straight routes)
 
 All objectives are non-negative with no negative cycles.

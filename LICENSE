@@ -1,21 +1,20 @@
-Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)
+Creative Commons Attribution 4.0 International (CC BY 4.0)
 
 Copyright (c) 2026 The Authors
 
-This benchmark suite is licensed under the Creative Commons Attribution-NoDerivatives
-4.0 International License.
+This benchmark suite is licensed under the Creative Commons Attribution 4.0
+International License.
 
 You are free to:
   - Share — copy and redistribute the material in any medium or format for any purpose,
     even commercially.
+  - Adapt — remix, transform, and build upon the material for any purpose, even
+    commercially.
 
 Under the following terms:
   - Attribution — You must give appropriate credit, provide a link to the license, and
     indicate if changes were made. You may do so in any reasonable manner, but not in
     any way that suggests the licensor endorses you or your use.
-
-  - NoDerivatives — If you remix, transform, or build upon the material, you may not
-    distribute the modified material.
 
   - No additional restrictions — You may not apply legal terms or technological measures
     that legally restrict others from doing anything the license permits.
@@ -23,14 +22,14 @@ Under the following terms:
 CITATION REQUIREMENT:
 When using this benchmark suite, you must cite:
 
-  @inproceedings{mos-benchmarks-2026,
+  @article{peer2026benchmark,
     title={Bridging the Evaluation Gap: Standardized Benchmarks for Multi-Objective Search},
-    booktitle={Symposium on Combinatorial Search (SoCS)},
-    year={2026},
-    note={Under review}
+    author={Peer, Hadar and Hernandez, Carlos and Koenig, Sven and Felner, Ariel and Salzman, Oren},
+    journal={arXiv preprint arXiv:2603.24084},
+    year={2026}
   }
 
-Full license text: https://creativecommons.org/licenses/by-nd/4.0/legalcode
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
 
 IMPORTANT NOTES:
 - This license applies to the benchmark suite structure, documentation, and generated data.

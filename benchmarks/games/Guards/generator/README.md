@@ -17,10 +17,21 @@ First, download the required map files from the GUARDS benchmark repository:
 
 **Required maps:**
 - `64room_000_16_1024.map`
+- `AR0300SR_16_2048.map`
+- `DarkContinent_16_2048.map`
 - `FireWalker_12_1024.map`
+- `IceMountain_16_2048.map`
+- `London_1_1024_32_2048.map`
+- `Sydney_2_1024_32_2048.map`
+- `dragonfire_16_2048.map`
 - `maze512-32-9_16_1024.map`
+- `orz100d_12_2048.map`
+- `random512-20-1_16_2048.map`
+- `random512-40-5_16_2048.map`
 
-Download these three `.map` files and place them in the `generator/` directory (or specify their path when running).
+Download these twelve `.map` files and place them in the `generator/` directory (or specify their path when running).
+
+**Note:** 10 of the 12 maps' generated `.gr` files are already included in `../maps/`, so you only need to regenerate `London_1_1024_32_2048` and `Sydney_2_1024_32_2048` -- their `.gr` files exceed GitHub's 100MB file size limit and are excluded from this repository (a platform size limit, not a licensing restriction like DIMACS).
 
 ## Generating the Benchmarks
 
@@ -29,21 +40,13 @@ The script `guards_map_to_dimacs_len_avgguards.py` converts GUARDS `.map` files 
 **Example usage:**
 
 ```bash
-# Generate graphs for 64room map
+# Repeat for each of the 12 maps, e.g. for 64room:
 python guards_map_to_dimacs_len_avgguards.py \
     64room_000_16_1024.map \
     --out_prefix ../maps/64room_000_16_1024/64room_000_16_1024
-
-# Generate graphs for FireWalker map
-python guards_map_to_dimacs_len_avgguards.py \
-    FireWalker_12_1024.map \
-    --out_prefix ../maps/FireWalker_12_1024/FireWalker_12_1024
-
-# Generate graphs for maze512 map
-python guards_map_to_dimacs_len_avgguards.py \
-    maze512-32-9_16_1024.map \
-    --out_prefix ../maps/maze512-32-9_16_1024/maze512-32-9_16_1024
 ```
+
+Run the same command for each of the other 11 maps, substituting the map filename and `--out_prefix` accordingly.
 
 **Optional:** Include `--write_co` to also generate coordinate files (`.co`) for visualization.
 

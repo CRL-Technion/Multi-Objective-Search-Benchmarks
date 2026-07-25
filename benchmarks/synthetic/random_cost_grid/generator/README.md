@@ -11,11 +11,11 @@ No additional packages required.
 
 ## Generating the Benchmarks
 
-The script `generate_grids.py` generates all 49 grid instances for 2, 3, or 4 objectives.
+The script `generate_grids.py` generates all 49 grid instances for 2 or 3 objectives (the two variants published in this benchmark suite).
 
 **Basic usage:**
 ```bash
-# Generate all variants (2, 3, and 4 objectives)
+# Generate all variants (2 and 3 objectives)
 python generate_grids.py
 ```
 
@@ -26,9 +26,6 @@ python generate_grids.py 2
 
 # Generate only 3-objective grids
 python generate_grids.py 3
-
-# Generate only 4-objective grids
-python generate_grids.py 4
 ```
 
 **This generates 49 grids (G01-G49) per objective variant:**
@@ -50,10 +47,8 @@ generator/
     │   ├── G02_cost1.gr
     │   ├── G02_cost2.gr
     │   └── ... (49 grids × 2 objectives)
-    ├── 3obj/
-    │   └── ... (49 grids × 3 objectives)
-    └── 4obj/
-        └── ... (49 grids × 4 objectives)
+    └── 3obj/
+        └── ... (49 grids × 3 objectives)
 ```
 
 After generation, move files to the benchmark maps directory:
@@ -73,7 +68,7 @@ The generator creates rectangular 2D grids with:
 - **4-connectivity:** Each internal node connected to right and down neighbors
 - **Arc costs:** Random integers in [1, 10] per objective (independent)
 - **Fixed seed:** 42 (reproducible generation)
-- **Variants:** 2, 3, or 4 objectives
+- **Variants:** 2 or 3 objectives
 
 **Node numbering:**
 - Source: 0

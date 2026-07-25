@@ -127,7 +127,7 @@ def parse_graph_structure(graph_file):
 
     Returns: (edges, node_degrees)
         edges: list of (src, dst, cost)
-        node_degrees: dict mapping node_id -> degree
+        node_degrees: dict mapping node_id -> outdegree
     """
     edges = []
     node_degrees = defaultdict(int)
@@ -143,7 +143,6 @@ def parse_graph_structure(graph_file):
                 cost = int(parts[3])
                 edges.append((src, dst, cost))
                 node_degrees[src] += 1
-                node_degrees[dst] += 1  # Count in-degree too
 
     print(f"  Loaded {len(edges)} edges")
     print(f"  Computed degrees for {len(node_degrees)} nodes")
@@ -262,7 +261,7 @@ def generate_multi_objective_graph(map_name, num_objectives):
             f.write("c DIMACS Multi-Objective Benchmark - Objective 4: Average Node Degree\n")
             f.write(f"c Map: {map_name}\n")
             f.write(f"c Source: Computed from graph structure\n")
-            f.write(f"c Cost: floor((degree(src) + degree(dst)) / 2)\n")
+            f.write(f"c Cost: floor((outdegree(src) + outdegree(dst)) / 2)\n")
             f.write(f"p sp {num_nodes} {num_edges}\n")
             for src, dst, _ in edges_distance:
                 deg_src = node_degrees[src]

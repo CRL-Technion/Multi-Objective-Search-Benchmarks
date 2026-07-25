@@ -57,23 +57,20 @@ Road network graphs derived from OpenStreetMap (OSM) with SRTM elevation data.
 **File formats:** See [FORMATS.md](../../../FORMATS.md) for graph, query, and Pareto front file specifications.
 
 ### Queries
-- 100 random source-target pairs × 4 epsilon values = 400 queries
-- 12 out of 400 queries (3%) return 0 paths due to directed connectivity gaps in the BFS-extracted subgraph
+- 100 fixed source-target pairs, sampled uniformly at random
+- 3 out of 100 pairs are disconnected due to directed connectivity gaps in the BFS-extracted subgraph (retained as queries with an empty, size-0 Pareto front, not removed from the query set)
 
 ### Pareto Fronts
 
 Objective order: distance, travel_time, ascent, large_roads, medium_roads, small_roads, gas_price, energy, unit, quietness
 
-**Pareto front statistics (eps=0.00):**
+Exact ($\varepsilon = 0$) Pareto-front statistics, computed with NWMOA* under a 24-hour per-query timeout (see [FORMATS.md](../../../FORMATS.md#algorithm)). 3 further queries (distinct from the 3 disconnected pairs above) reached the timeout and have `status=timeout` with no published front in `ger10_connected_10000_queries_solver_stats.csv`; statistics below are computed over the remaining 97 completed queries.
 
-| eps | Mean | Median | Min | Max |
-|-----|------|--------|-----|-----|
-| 0.00 | 951.96 | 896.50 | 0 | 2958 |
-| 0.01 | 494.79 | 413.50 | 0 | 1687 |
-| 0.05 | 124.59 | 106.50 | 0 | 533 |
-| 0.10 | 58.17 | 42.50 | 0 | 260 |
+| Completed / Total | Mean | Median | Min | Max |
+|--------------------|------|--------|-----|-----|
+| 97 / 100 | 15,424.63 | 2,734.00 | 0 | 211,259 |
 
-Note: Statistics include 3 disconnected source-target pairs (12 queries with 0 solutions across 4 epsilon values). The very large front sizes reflect the 10-objective problem space.
+The very large front sizes reflect the 10-objective problem space; the near-zero correlation of several objective pairs (see correlation table above) prevents dominance from collapsing the front the way it does for the 2-objective DIMACS benchmarks.
 
 
 ## Source

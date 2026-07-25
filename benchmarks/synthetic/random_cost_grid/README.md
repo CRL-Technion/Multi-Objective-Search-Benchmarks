@@ -8,16 +8,13 @@ Multi-objective shortest path benchmark based on rectangular 2D grid graphs with
 random_cost_grid/
 ├── maps/
 │   ├── 2obj/        # 2-objective grids
-│   ├── 3obj/        # 3-objective grids
-│   └── 4obj/        # 4-objective grids
+│   └── 3obj/        # 3-objective grids
 ├── queries/
 │   ├── 2obj/        # Query pairs for 2-objective grids
-│   ├── 3obj/        # Query pairs for 3-objective grids
-│   └── 4obj/        # Query pairs for 4-objective grids
+│   └── 3obj/        # Query pairs for 3-objective grids
 └── pareto_fronts/
     ├── 2obj/        # Optimal solutions for 2-objective queries
-    ├── 3obj/        # Optimal solutions for 3-objective queries
-    └── 4obj/        # Optimal solutions for 4-objective queries
+    └── 3obj/        # Optimal solutions for 3-objective queries
 ```
 
 ## Data Description
@@ -29,7 +26,7 @@ Rectangular 2D grids with 4-connectivity (right and down neighbors) and random a
 **Note:** Map files must be generated using the generator script. See `generator/README.md` for instructions.
 
 **Grid Instances:**
-- 49 grids total (G01–G49) across 3 objective variants (2obj, 3obj, 4obj)
+- 49 grids total (G01–G49) across 2 objective variants (2obj, 3obj)
 - Dimensions: width × height, both multiples of 50 in range [300, 600]
 
 | Grid Group | Height | Width Variants | Nodes | Arcs |
@@ -50,7 +47,7 @@ Rectangular 2D grids with 4-connectivity (right and down neighbors) and random a
 
 **Arc Costs:**
 - Random integers in [1, 10] per objective, fixed seed 42 for reproducibility
-- Variants: 2, 3, or 4 objectives (independent per objective)
+- Variants: 2 or 3 objectives (independent per objective)
 - Objective correlation: ~0.00 (fully independent by construction)
 
 **File Naming:**
@@ -60,39 +57,17 @@ Rectangular 2D grids with 4-connectivity (right and down neighbors) and random a
 
 ### Queries
 
-- 49 grids × 4 epsilon values = 196 queries per variant
+- 49 grids × 1 query each = 49 queries per variant (fixed `s → t` query)
 - Query CSV includes additional `grid` field to identify which grid instance
 
 ### Pareto Fronts
 
-**Pareto front statistics:**
+Exact ($\varepsilon = 0$) Pareto-front statistics, computed with NWMOA* under a 24-hour per-query timeout (see [FORMATS.md](../../../FORMATS.md#algorithm)). All 49 queries in both variants completed within the timeout.
 
-#### 2 Objectives
-
-| eps | Mean | Median | Min | Max |
-|-----|------|--------|-----|-----|
-| 0.00 | 269.61 | 238.00 | 135 | 540 |
-| 0.01 | 31.08 | 29.00 | 16 | 48 |
-| 0.05 | 7.90 | 7.00 | 4 | 12 |
-| 0.10 | 4.53 | 5.00 | 2 | 6 |
-
-#### 3 Objectives
-
-| eps | Mean | Median | Min | Max |
-|-----|------|--------|-----|-----|
-| 0.00 | 1296.10 | 1305.00 | 603 | 2072 |
-| 0.01 | 56.63 | 53.00 | 25 | 103 |
-| 0.05 | 5.55 | 5.00 | 2 | 10 |
-| 0.10 | 2.41 | 2.00 | 1 | 4 |
-
-#### 4 Objectives
-
-| eps | Mean | Median | Min | Max |
-|-----|------|--------|-----|-----|
-| 0.00 | 1660.49 | 1653.00 | 568 | 2853 |
-| 0.01 | 36.76 | 29.00 | 10 | 96 |
-| 0.05 | 2.53 | 2.00 | 1 | 7 |
-| 0.10 | 1.47 | 1.00 | 1 | 4 |
+| Variant | Mean | Median | Min | Max |
+|---------|------|--------|-----|-----|
+| 2 Objectives | 559.47 | 563.00 | 329 | 779 |
+| 3 Objectives | 153,655.45 | 139,474.00 | 42,087 | 313,847 |
 
 
 ## Source

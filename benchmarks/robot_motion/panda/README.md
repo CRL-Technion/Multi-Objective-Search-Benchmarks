@@ -104,36 +104,22 @@ Each instance includes a `nodes.txt` file containing the 7-DOF joint angle confi
 
 ### Queries
 
-- 100 random source-target pairs × 4 epsilon values = 400 queries per instance
-- All 400 queries completed successfully (0% disconnected pairs, guaranteed by RRG connectivity)
+- 100 fixed source-target pairs per instance, sampled uniformly at random
+- panda-RRG_2: all 100 queries completed within the 24-hour reference-solution timeout (guaranteed connectivity by RRG means no disconnected pairs)
+- panda-RRG_8: 91 of 100 queries completed; the remaining 9 reached the timeout and are recorded with `status=timeout` and no published front (see [FORMATS.md](../../../FORMATS.md#pareto-front-files))
 
 ### Pareto Fronts
 
 **Note:** All cost values are scaled by 1,000,000 for DIMACS integer format compatibility.
 
-**Pareto front statistics:**
+Exact ($\varepsilon = 0$) Pareto-front statistics, computed with NWMOA* under a 24-hour per-query timeout (see [FORMATS.md](../../../FORMATS.md#algorithm)). Statistics below are computed over completed queries only.
 
-#### 2-Objective Instance (panda-RRG_2, 20,000 nodes)
+| Instance | Completed / Total | Mean | Median | Min | Max |
+|----------|--------------------|------|--------|-----|-----|
+| panda-RRG_2 (20,000 nodes) | 100 / 100 | 64.71 | 50.50 | 2 | 258 |
+| panda-RRG_8 (1,000 nodes) | 91 / 100 | 165,743.87 | 107,825.00 | 30 | 1,161,690 |
 
-| eps | Mean | Median | Min | Max |
-|-----|------|--------|-----|-----|
-| 0.00 | 64.71 | 50.5 | 2 | 258 |
-| 0.01 | 29.05 | 26.0 | 2 | 79 |
-| 0.05 | 13.26 | 12.0 | 2 | 30 |
-| 0.10 | 8.57 | 8.0 | 2 | 18 |
-
-The moderate positive correlation (0.38) between path length and clearance cost creates meaningful bi-objective trade-offs. Exact Pareto fronts are relatively modest in size (mean ~65 solutions).
-
-#### 8-Objective Instance (panda-RRG_8, 1,000 nodes)
-
-| eps | Mean | Median | Min | Max |
-|-----|------|--------|-----|-----|
-| 0.00 | 4283.18 | 4675.5 | 30 | 8726 |
-| 0.01 | 2891.79 | 2824.5 | 14 | 6745 |
-| 0.05 | 1293.52 | 1168.5 | 10 | 4142 |
-| 0.10 | 623.42 | 502.0 | 4 | 2323 |
-
-The 8-objective formulation creates extremely large Pareto fronts (mean ~4283 solutions for exact fronts), making this a challenging benchmark for many-objective optimization algorithms like NSGA-III, MOEA/D, and similar methods.
+The moderate positive correlation (0.38) between path length and clearance cost keeps panda-RRG_2's exact Pareto fronts relatively modest. The 8-objective formulation, by contrast, creates extremely large Pareto fronts and a substantial timeout rate, making panda-RRG_8 a challenging benchmark for many-objective optimization algorithms like NSGA-III, MOEA/D, and similar methods.
 
 
 ## Source

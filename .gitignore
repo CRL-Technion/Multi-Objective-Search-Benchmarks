@@ -1,0 +1,5 @@
+# Excluded from the repository due to GitHub's 100MB file size limit
+# (not a licensing restriction -- see README.md and generator/README.md
+# for how to regenerate them locally).
+benchmarks/games/Guards/maps/London_1_1024_32_2048/*.gr
+benchmarks/games/Guards/maps/Sydney_2_1024_32_2048/*.gr

@@ -47,32 +47,19 @@ Road network graphs from the 9th DIMACS Implementation Challenge (TIGER/Line net
 
 ### Queries
 
-- 100 random source-target pairs × 4 epsilon values = 400 queries per map
-- All 400 queries completed successfully (0% disconnected pairs)
+- 100 fixed source-target pairs per map, sampled uniformly at random
+- All 200 queries (both maps) completed within the 24-hour reference-solution timeout (0% disconnected pairs)
 
 ### Pareto Fronts
 
-**Pareto front statistics:**
+Exact ($\varepsilon = 0$) Pareto-front statistics, computed with NWMOA* (see [FORMATS.md](../../../FORMATS.md#algorithm)):
 
-#### NY (264K nodes, 734K arcs)
-
-| eps | Mean | Median | Min | Max |
+| Map | Mean | Median | Min | Max |
 |-----|------|--------|-----|-----|
-| 0.00 | 156.79 | 93.50 | 3 | 808 |
-| 0.01 | 8.26 | 8.00 | 1 | 19 |
-| 0.05 | 2.73 | 3.00 | 1 | 7 |
-| 0.10 | 1.79 | 2.00 | 1 | 5 |
+| NY (264K nodes, 734K arcs) | 156.79 | 93.50 | 3 | 808 |
+| FLA (1.07M nodes, 2.71M arcs) | 511.11 | 241.00 | 2 | 3856 |
 
-#### FLA (1.07M nodes, 2.71M arcs)
-
-| eps | Mean | Median | Min | Max |
-|-----|------|--------|-----|-----|
-| 0.00 | 417.31 | 235.00 | 2 | 2110 |
-| 0.01 | 4.48 | 4.00 | 1 | 10 |
-| 0.05 | 1.67 | 2.00 | 1 | 3 |
-| 0.10 | 1.26 | 1.00 | 1 | 2 |
-
-The high distance–travel_time correlation keeps exact Pareto fronts modest in size; approximate fronts (eps ≥ 0.01) collapse to very few solutions.
+The high distance–travel_time correlation keeps exact Pareto fronts modest in size relative to benchmarks with more independent objectives.
 
 
 ## Source

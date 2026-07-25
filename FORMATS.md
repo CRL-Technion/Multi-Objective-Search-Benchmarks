@@ -57,14 +57,14 @@ Both files have the same graph structure (same nodes and arcs), but different co
 
 ## Query Files (.csv)
 
-Query sets define the start-goal pairs and epsilon values for evaluation.
+Query sets define the fixed start-goal pairs for each benchmark instance. All queries are evaluated at ε = 0 (exact); this suite does not publish ε-approximate solution sets (see [Algorithm](#algorithm) below).
 
 ### Format Specification
 
 ```
-query_id,source,target,eps
-0001,123,456,0.00
-0002,123,456,0.01
+query_id,source,target
+0001,123,456
+0002,789,321
 ...
 ```
 
@@ -73,41 +73,56 @@ query_id,source,target,eps
 - `query_id` — Unique identifier for the query (format: 0001, 0002, ...)
 - `source` — Source node ID (1-indexed, matching .gr files)
 - `target` — Target node ID (1-indexed, matching .gr files)
-- `eps` — Epsilon value for ε-approximate solutions
-
-### Epsilon Values
-
-All benchmarks use the same four epsilon values:
-- `0.00` — Exact Pareto-optimal solutions
-- `0.01` — 1% approximation
-- `0.05` — 5% approximation
-- `0.10` — 10% approximation
-
-**Note:** Each unique start-goal pair appears 4 times (once per epsilon value).
 
 ### Special Fields
 
-Some benchmarks include additional fields:
+Some benchmarks include an additional identifying column:
 
 #### Grid benchmarks:
 ```
-query_id,grid,source,target,eps
-0001,G01,0,90001,0.00
+query_id,grid,source,target
+0001,G01,0,90001
 ```
 - `grid` — Grid instance identifier (e.g., G01, G02)
 
 #### NetMaker benchmarks:
 ```
-query_id,graph,source,target,eps
-0001,netM-10_1amin_10amax_20i_G01,142,9876,0.00
+query_id,graph,source,target
+0001,netM-10_1amin_10amax_20i_G01,142,9876
 ```
 - `graph` — Full graph identifier with parameters
 
 ---
 
+## Solver Stats Files (`*_solver_stats.csv`)
+
+Alongside each queries CSV, a matching stats file reports the reference solver's outcome for every query in that instance (same `query_id`s, one row each).
+
+### Format Specification
+
+```
+query_id,status,runtime_sec,expanded_nodes,generated_nodes,pareto_size,peak_memory_mib
+0001,ok,0.968427,4208342,4808049,776,537.238
+0002,timeout,timeout,,,,
+```
+
+### Fields
+
+- `query_id` — Matches the corresponding row in the queries CSV
+- `status` — `ok` (solved within the timeout) or `timeout` (see [Algorithm](#algorithm))
+- `runtime_sec` — Wall-clock solver runtime in seconds; the literal string `timeout` for timed-out queries
+- `expanded_nodes` — Number of search nodes expanded
+- `generated_nodes` — Number of search nodes generated
+- `pareto_size` — Cardinality of the returned Pareto-optimal solution set
+- `peak_memory_mib` — Peak resident memory in MiB
+
+For `status=timeout` rows, `expanded_nodes`, `generated_nodes`, `pareto_size`, and `peak_memory_mib` are left blank: the search was interrupted before completion, so any partial front or counters are not a verified, Pareto-optimal result and are not published (see [Pareto Front Files](#pareto-front-files) below).
+
+---
+
 ## Pareto Front Files
 
-Reference Pareto-optimal solution sets for each query.
+Reference exact ($\varepsilon=0$) Pareto-optimal solution sets, one file per successfully solved query.
 
 ### Format Specification
 
@@ -120,10 +135,11 @@ cost1 cost2 cost3 ...
 
 ### Properties
 
-- **One file per query:** Named by query_id (e.g., `0001.txt`, `0002.txt`)
+- **One file per solved query:** Named by query_id (e.g., `query_0001.txt`, `query_0002.txt`)
 - **One solution per line:** Each line represents one Pareto-optimal path
 - **Objective ordering:** Costs appear in the same order as objective files (c1, c2, c3, ...)
-- **Empty files:** If no path exists between source and target, the file is empty
+- **Empty files:** If no path exists between source and target, the file is empty (a valid Pareto front of size 0)
+- **No file for timed-out queries:** If the corresponding `solver_stats.csv` row has `status=timeout`, no pareto-front file exists for that query_id. Query pairs that time out are not silently dropped from the benchmark: they remain listed in the queries CSV so the full standardized query set stays intact, and the timeout is recorded explicitly in the stats file, but no unverified partial front is published.
 
 ### Examples
 
@@ -151,9 +167,11 @@ This represents 3 Pareto-optimal paths with costs (1240, 18), (1260, 15), and (1
 
 ## Algorithm
 
-All reference Pareto front files were computed using **NAMOA*dr** from the [A*pex codebase](https://github.com/HanZhang39/A-pex).
+All reference Pareto front files were computed using **NWMOA\*** ([bitbucket.org/s-ahmadi/multiobj](https://bitbucket.org/s-ahmadi/multiobj)), cross-validated against **LTMOA\*** ([github.com/HanZhang39/MultiObjectiveSearch](https://github.com/HanZhang39/MultiObjectiveSearch)), an independent implementation. Both algorithms compute exact ($\varepsilon = 0$) Pareto-optimal solution sets; a query's front is published only once the two algorithms agree.
 
-NAMOA*dr is a multi-objective search algorithm capable of computing both exact Pareto-optimal solution sets (ε = 0) and ε-approximate solution sets using ε-dominance.
+Each query was run with a **24-hour timeout**. Queries that did not complete within this window are recorded with `status=timeout` in the solver-stats CSV and have no published Pareto front (see above), rather than an unverified, possibly-suboptimal partial result.
+
+Approximate ($\varepsilon > 0$) solution sets are not published in this repository: they are not unique benchmark artifacts, since they depend on the approximation algorithm's own design choices (e.g., merge strategies) in addition to the chosen $\varepsilon$. They can be reproduced using **A\*pex** ([github.com/HanZhang39/A-pex](https://github.com/HanZhang39/A-pex)) against the fixed queries and graphs published here.
 
 ---
 
@@ -179,14 +197,20 @@ with open('queries.csv') as f:
     reader = csv.DictReader(f)
     for row in reader:
         queries.append({
+            'query_id': row['query_id'],
             'source': int(row['source']),
             'target': int(row['target']),
-            'eps': float(row['eps'])
         })
 
-# Load Pareto front for query 0001
+# Load solver stats (status, runtime, node counts, pareto size)
+stats = {}
+with open('queries_solver_stats.csv') as f:
+    for row in csv.DictReader(f):
+        stats[row['query_id']] = row
+
+# Load Pareto front for query 0001 (only exists if stats['0001']['status'] == 'ok')
 pareto_front = []
-with open('pareto_fronts/0001.txt') as f:
+with open('pareto_fronts/query_0001.txt') as f:
     for line in f:
         costs = list(map(int, line.split()))
         pareto_front.append(costs)

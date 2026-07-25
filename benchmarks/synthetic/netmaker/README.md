@@ -59,50 +59,20 @@ Directed graphs generated using the NetMaker construction method.
 
 ### Queries
 
-- **Per size group:** 4 graphs × 50 query pairs × 4 epsilon values = 800 queries
-- **Total:** 3 size groups × 800 = 2,400 queries
+- **Per size group:** 4 graphs × 50 query pairs = 200 fixed queries
+- **Total:** 3 size groups × 200 = 600 queries
 - Query CSV includes additional `graph` field to identify which graph instance
 - Sources sampled from first 10% of node IDs, targets from last 10%
 
 ### Pareto Fronts
 
-**Pareto Front Size Statistics**
-
-Results from NAMOA*dr across all epsilon values, 200 queries per size group (4 graphs × 50 queries):
-
-**eps = 0.00 (Exact Pareto Fronts):**
+Exact ($\varepsilon = 0$) Pareto-front statistics, computed with NWMOA* under a 24-hour per-query timeout (see [FORMATS.md](../../../FORMATS.md#algorithm)). All 200 queries per size group completed within the timeout.
 
 | Size Group | Mean | Median | Min | Max |
 |------------|------|--------|-----|-----|
 | netM-10    | 326.1 | 252.5 | 36 | 1343 |
 | netM-20    | 423.8 | 368.5 | 67 | 1276 |
 | netM-30    | 484.6 | 417.5 | 101 | 1423 |
-
-**eps = 0.01:**
-
-| Size Group | Mean | Median | Min | Max |
-|------------|------|--------|-----|-----|
-| netM-10    | 200.7 | 170.0 | 24 | 614 |
-| netM-20    | 249.1 | 231.5 | 45 | 671 |
-| netM-30    | 276.5 | 247.0 | 59 | 667 |
-
-**eps = 0.05:**
-
-| Size Group | Mean | Median | Min | Max |
-|------------|------|--------|-----|-----|
-| netM-10    | 67.3 | 63.5 | 14 | 163 |
-| netM-20    | 76.8 | 74.0 | 19 | 166 |
-| netM-30    | 82.6 | 79.5 | 23 | 160 |
-
-**eps = 0.10:**
-
-| Size Group | Mean | Median | Min | Max |
-|------------|------|--------|-----|-----|
-| netM-10    | 34.5 | 33.0 | 9 | 71 |
-| netM-20    | 38.1 | 37.0 | 11 | 75 |
-| netM-30    | 40.4 | 40.0 | 12 | 77 |
-
-Algorithm: Results generated using NAMOA*dr.
 
 ## Source
 
