@@ -16,7 +16,7 @@ The suite provides a unified framework for evaluating multi-objective search alg
 
 ### Road Networks
 - **DIMACS** — NY and FLA road networks (2 objectives: distance, travel time)
-- **DIMACS-Extended** — NY network with 3–5 objectives (adds elevation, degree, hop count)
+- **DIMACS-Extended** — NY network with 3–5 objectives (adds elevation, endpoint outdegree, hop count)
 - **GER10** — German road network (10 objectives: distance, time, ascent, road types, costs, etc.)
 
 ### Synthetic Graphs

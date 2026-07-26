@@ -167,7 +167,7 @@ This represents 3 Pareto-optimal paths with costs (1240, 18), (1260, 15), and (1
 
 ## Algorithm
 
-All reference Pareto front files were computed using **NWMOA\*** ([bitbucket.org/s-ahmadi/multiobj](https://bitbucket.org/s-ahmadi/multiobj)), cross-validated against **LTMOA\*** ([github.com/HanZhang39/MultiObjectiveSearch](https://github.com/HanZhang39/MultiObjectiveSearch)), an independent implementation. Both algorithms compute exact ($\varepsilon = 0$) Pareto-optimal solution sets; a query's front is published only once the two algorithms agree.
+All reference Pareto front files were computed using **NWMOA\*** ([bitbucket.org/s-ahmadi/multiobj](https://bitbucket.org/s-ahmadi/multiobj)). **LTMOA\*** ([github.com/HanZhang39/MultiObjectiveSearch](https://github.com/HanZhang39/MultiObjectiveSearch)), an independent implementation, cross-validates NWMOA*'s output on the queries both algorithms solve. The published Pareto front files are NWMOA*'s own solution sets; LTMOA* may time out or exhaust memory on a query where NWMOA* succeeds (or vice versa), so not every published front has a matching LTMOA* result, but every query where both succeeded was confirmed to agree.
 
 Each query was run with a **24-hour timeout**. Queries that did not complete within this window are recorded with `status=timeout` in the solver-stats CSV and have no published Pareto front (see above), rather than an unverified, possibly-suboptimal partial result.
 

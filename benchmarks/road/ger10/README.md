@@ -43,7 +43,7 @@ Road network graphs derived from OpenStreetMap (OSM) with SRTM elevation data.
 
 **Properties:**
 - Directed graph (one-way streets as single arcs; most roads are bidirectional pairs)
-- Weakly connected (BFS extraction does not guarantee strong connectivity — 3 out of 100 source-target pairs have no directed path, resulting in 12 out of 400 total queries with 0 solutions)
+- Weakly connected (BFS extraction does not guarantee strong connectivity — 3 out of 100 source-target pairs have no directed path, resulting in 3 queries with an empty, size-0 Pareto front)
 - Integer costs, 1-indexed nodes
 
 **Objective correlation (connected_10000, 19,164 edges):**

@@ -55,11 +55,11 @@ After downloading, you should have:
 ```
 maps/
 ├── NY/
-│   ├── USA-road-d.NY.gr    # Objective 1: Distance (meters)
-│   └── USA-road-t.NY.gr    # Objective 2: Travel time (seconds)
+│   ├── USA-road-t.NY.gr    # Objective 1: Travel time (seconds)
+│   └── USA-road-d.NY.gr    # Objective 2: Distance (meters)
 └── FLA/
-    ├── USA-road-d.FLA.gr   # Objective 1: Distance (meters)
-    └── USA-road-t.FLA.gr   # Objective 2: Travel time (seconds)
+    ├── USA-road-t.FLA.gr   # Objective 1: Travel time (seconds)
+    └── USA-road-d.FLA.gr   # Objective 2: Distance (meters)
 ```
 
 ## Graph Properties
@@ -77,8 +77,8 @@ maps/
 ## Objectives
 
 **Must be loaded in this order:**
-1. Distance (USA-road-d.{MAP}.gr) — meters
-2. Travel time (USA-road-t.{MAP}.gr) — seconds
+1. Travel time (USA-road-t.{MAP}.gr) — seconds
+2. Distance (USA-road-d.{MAP}.gr) — meters
 
 ## Reference
 

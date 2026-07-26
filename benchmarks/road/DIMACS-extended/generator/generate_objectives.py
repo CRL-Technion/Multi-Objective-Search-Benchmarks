@@ -254,11 +254,11 @@ def generate_multi_objective_graph(map_name, num_objectives):
             cost = abs(elev_dst - elev_src)
             f.write(f"a {src} {dst} {int(cost)}\n")
 
-    # Objective 4: Average node degree (if k >= 4)
+    # Objective 4: Average endpoint outdegree (if k >= 4)
     if num_objectives >= 4:
         print(f"  Writing objective 4: avg_degree")
         with open(output_files[3], 'w') as f:
-            f.write("c DIMACS Multi-Objective Benchmark - Objective 4: Average Node Degree\n")
+            f.write("c DIMACS Multi-Objective Benchmark - Objective 4: Average Endpoint Outdegree\n")
             f.write(f"c Map: {map_name}\n")
             f.write(f"c Source: Computed from graph structure\n")
             f.write(f"c Cost: floor((outdegree(src) + outdegree(dst)) / 2)\n")

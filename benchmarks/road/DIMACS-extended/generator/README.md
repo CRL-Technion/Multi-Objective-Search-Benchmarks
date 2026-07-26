@@ -149,7 +149,7 @@ All objectives are non-negative with no negative cycles.
 
 - **Base graphs:** 9th DIMACS Implementation Challenge
 - **Elevation data:** SRTM (Shuttle Radar Topography Mission) via `srtm.py` library
-- **Degree and hop count:** Computed from graph topology
+- **Outdegree and hop count:** Computed from graph topology
 
 ## Reference
 

@@ -82,6 +82,7 @@ For the 2-objective variant, clearance is the minimum across all 7 links. For th
 - Integer edge costs: All objective values scaled by 1,000,000 for DIMACS .gr format compatibility
 - Integer costs, 1-indexed nodes (DIMACS format requirement)
 - Non-negative costs (all objectives minimization)
+- panda-RRG_8 only: links 1 and 2 (c2, c3), closest to the robot base, remain consistently far from obstacles in this scene, so their clearance cost is exactly zero on every edge. These objectives are retained for structural consistency across the manipulator's links rather than dropped.
 
 **Objective correlation:**
 
@@ -90,7 +91,7 @@ For the 2-objective variant, clearance is the minimum across all 7 links. For th
 | panda-RRG_2 | 2 | 0.38 | Moderate Positive |
 | panda-RRG_8 | 8 | varies (see note) | Mixed |
 
-**Note (8-objective):** Most objective pairs have weak or no correlation. Path length (c1) shows weak-to-moderate correlation with distal link clearances (c4-c8: 0.10–0.28) and near-zero correlation with proximal links (c2-c3). Spatially adjacent links (e.g., c5-c6) show moderate correlation (0.43–0.58). This creates rich 8-dimensional Pareto fronts suitable for many-objective optimization research.
+**Note (8-objective):** Most of the 28 objective pairs exhibit weak correlation ($|\rho| < 0.3$). Links 1 and 2 (c2, c3), the closest to the robot base, remain consistently far from obstacles in this scene and so have zero clearance cost on every edge (see Properties below) — they are consequently uncorrelated (0.0) with every other objective. Path length (c1) shows weak correlation with the remaining link clearances (0.00–0.22, strongest with c6). The two largest observed correlations are between spatially adjacent links: 0.48 (c4-c5) and 0.46 (c5-c6). This creates rich 8-dimensional Pareto fronts suitable for many-objective optimization research.
 
 **File formats:** See [FORMATS.md](../../../FORMATS.md) for graph, query, and Pareto front file specifications.
 

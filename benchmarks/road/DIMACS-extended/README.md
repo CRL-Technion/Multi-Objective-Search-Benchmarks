@@ -100,7 +100,7 @@ Adding the elevation objective (vs. 2-obj DIMACS) dramatically increases exact P
 Based on the 9th DIMACS Implementation Challenge road networks with additional objectives computed from:
 - Original DIMACS Challenge graphs (distance, travel time)
 - SRTM elevation data via srtm.py Python library
-- Graph topology analysis (degree computation)
+- Graph topology analysis (outdegree computation)
 - Uniform edge costs (hop count)
 
 References:
