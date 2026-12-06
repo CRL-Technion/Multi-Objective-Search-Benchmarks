@@ -9,7 +9,7 @@ Grid Structure:
 - Rectangular grid of width x height
 - Source node 's' connected to all nodes in leftmost column
 - All nodes in rightmost column connected to target node 't'
-- All other nodes connected to their 4-neighbors (up, down, left, right)
+- Each grid node has arcs only to its right and down neighbors (directed, acyclic)
 - Arc costs selected randomly from [1, 10] for each objective
 
 Grid Sizes:
@@ -73,7 +73,7 @@ def generate_grid_graph(width, height, num_objectives, output_files):
         costs = [random.randint(MIN_COST, MAX_COST) for _ in range(num_objectives)]
         arc_list.append((source_id, target_node, costs))
 
-    # 2. Grid internal connections (4-connectivity)
+    # 2. Grid internal connections (right and down arcs only)
     for y in range(height):
         for x in range(width):
             current = node_id(x, y, width, height)

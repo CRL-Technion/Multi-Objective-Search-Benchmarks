@@ -65,7 +65,7 @@ The generator creates rectangular 2D grids with:
 - **49 grids total:** 7 widths × 7 heights (G01-G49)
 - **Special source node:** ID=0, connected to entire leftmost column (x=0)
 - **Special target node:** ID=width×height+1, connected from entire rightmost column (x=width-1)
-- **4-connectivity:** Each internal node connected to right and down neighbors
+- **Directed grid arcs:** Each grid node has arcs only to its right and down neighbors, so every graph is acyclic
 - **Arc costs:** Random integers in [1, 10] per objective (independent)
 - **Fixed seed:** 42 (reproducible generation)
 - **Variants:** 2 or 3 objectives

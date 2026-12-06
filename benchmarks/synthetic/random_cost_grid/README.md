@@ -21,7 +21,7 @@ random_cost_grid/
 
 ### Maps
 
-Rectangular 2D grids with 4-connectivity (right and down neighbors) and random arc costs.
+Rectangular 2D directed grids with random arc costs. Each grid node has arcs only to its right and down neighbors, so every graph is acyclic.
 
 **Note:** Map files must be generated using the generator script. See `generator/README.md` for instructions.
 
@@ -31,13 +31,13 @@ Rectangular 2D grids with 4-connectivity (right and down neighbors) and random a
 
 | Grid Group | Height | Width Variants | Nodes | Arcs |
 |------------|--------|----------------|-------|------|
-| G01–G07 | 300 | 300, 350, …, 600 | 90,002–180,002 | 359,400–718,800 |
-| G08–G14 | 350 | 300, 350, …, 600 | 105,002–210,002 | 419,400–838,800 |
-| G15–G21 | 400 | 300, 350, …, 600 | 120,002–240,002 | 479,400–958,800 |
-| G22–G28 | 450 | 300, 350, …, 600 | 135,002–270,002 | 539,400–1,078,800 |
-| G29–G35 | 500 | 300, 350, …, 600 | 150,002–300,002 | 599,400–1,198,800 |
-| G36–G42 | 550 | 300, 350, …, 600 | 165,002–330,002 | 659,400–1,318,800 |
-| G43–G49 | 600 | 300, 350, …, 600 | 180,002–360,002 | 719,400–1,438,800 |
+| G01–G07 | 300 | 300, 350, …, 600 | 90,002–180,002 | 180,000–359,700 |
+| G08–G14 | 350 | 300, 350, …, 600 | 105,002–210,002 | 210,050–419,750 |
+| G15–G21 | 400 | 300, 350, …, 600 | 120,002–240,002 | 240,100–479,800 |
+| G22–G28 | 450 | 300, 350, …, 600 | 135,002–270,002 | 270,150–539,850 |
+| G29–G35 | 500 | 300, 350, …, 600 | 150,002–300,002 | 300,200–599,900 |
+| G36–G42 | 550 | 300, 350, …, 600 | 165,002–330,002 | 330,250–659,950 |
+| G43–G49 | 600 | 300, 350, …, 600 | 180,002–360,002 | 360,300–720,000 |
 
 **Graph Structure:**
 - Special source node `s` (ID=0): connects to entire leftmost column
